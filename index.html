@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+</head>
+
+<body>
+    <hr>
+    <center>
+        <h1>student Registration Form</h1>
+    </center>
+    <hr>
+    <fieldset>
+
+        <center>
+            <table border="2">
+                <form action="" onsubmit="return Test_case_1()" method="post">
+                    <tr>
+                        <td>
+                            <legend>First_Name</legend>
+                        </td>
+                        <td><input type="text" placeholder="First_Name" id="First_Name" autocomplete="off"></td>
+                        <td><span id="abc"></span></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <legend>Last_Name</legend>
+                        </td>
+                        <td><input type="text" placeholder="Last_Name" id="Last_Name" autocomplete="off"></td>
+
+                        <td><span id="def"></span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <legend>Username</legend>
+                        </td>
+                        <td><input type="text" placeholder="Username" id="Username"></td>
+
+                        <td><span id="ghi"></span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <legend>password</legend>
+                        </td>
+                        <td><input type="password" placeholder="password" id="password"></td>
+
+                        <td><span id="jkl"></span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <legend>confirm_password</legend>
+                        </td>
+                        <td><input type="password" placeholder="confirm_password" id="confirm_password"></td>
+
+                        <td><span id="mno"></span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <legend>Mobile_Number</legend>
+                        </td>
+                        <td><input type="text" placeholder="+91-7856421233" id="Mobile_Number"></td>
+
+                        <td><span id="123"></span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <legend>Email</legend>
+                        </td>
+                        <td><input type="email" placeholder="Email" id="Email"></td>
+
+                        <td><span id="456"></span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <legend>Gender</legend>
+                        </td>
+                        <td><input type="radio" name="aa" placeholder="Gender">Male
+                            <input type="radio" name="aa" placeholder="Gender">Female
+                        </td>
+
+                        <td><span id="789"></span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <legend>Language</legend>
+                        </td>
+                        <td><input type="checkbox" name="language">Telugu <input type="checkbox"
+                                name="language">Hindi<input type="checkbox" name="language">English
+
+                        </td>
+
+
+                        <td><span id="10"></span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="">city|state|country</label>
+                        </td>
+                        <td>
+                            <select name="" id="A">
+                                <option value="">--CITY---</option>
+                                <option value="">Hyderabad</option>
+                                <option value="">Mumbai</option>
+                                <option value="">delhi</option>
+                                <option value="">Delhi</option>
+                            </select>
+                            <select name="" id="B">
+                                <option value="">--STATE----</option>
+                                <option value="">TG</option>
+                                <option value="">MH</option>
+                                <option value="">KA</option>
+                                <option value="">Delhi</option>
+                            </select>
+                            <select name="" id="C">
+                                <option value="">--COUNTRY----</option>
+                                <option value="">INDIA</option>
+                                <option value="">USA</option>
+                                <option value="">CANADA</option>
+                                <option value="">RUSSIA</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span id="258"></span></td>
+                    </tr>
+                    <tr>
+                        <td><input type="submit" value="LOGIN"><input type="reset" value="RESET"></td>
+                    </tr>
+
+                </form>
+
+            </table>
+
+
+
+
+        </center>
+    </fieldset>
+    <script>
+        function Test_case_1() {
+            var First_Name = document.getElementById("First_Name").value
+            var Last_Name = document.getElementById("Last_Name").value
+            var Username = document.getElementById("Username").value
+            var password = document.getElementById("password").value
+            var confirm_password = document.getElementById("confirm_password").value
+            var Mobile_Number = document.getElementById("Mobile_Number").value
+            var Email = document.getElementById("Email").value
+            var Gender = document.getElementsByName("aa")
+            var Language = document.getElementsByName("language")
+            var select_1 = document.getElementById("A")
+            var select_2 = document.getElementById("B")
+            var select_3 = document.getElementById("C")
+
+            // regex object
+            var obj1 = First_Name.match(/[A-Z]{1}[a-z]*/g)
+            var obj2 = Last_Name.match(/[A-Z]{1}[a-z]*/g)
+            var obj3 = Username.match(/[A-Z]{1}[a-z]*[_]{1}[0-9]{5}/g)
+            var obj4 = password.match(/[0-9]{6}/g)
+            var obj5 = confirm_password.match(/[0-9]{6}/g)
+            var obj6 = Mobile_Number.match(/^\+91-[6-9][0-9]{9}$/g)
+            var obj7 = Email.match(/\w[A-Za-z0-9._]*@gmail[.]com/g)
+            // validation
+            if (First_Name == "" || First_Name == null) {
+                window.alert("Dear user:Firstname is required")
+                document.getElementById("abc").innerHTML = "***Dear user:Firstname is required***"
+                return false
+
+            }
+            else if (obj1 == "" || obj1 == null) {
+                window.alert("Dear User:In_valid First_Name")
+                document.getElementById("abc").innerHTML = First_Name + "Dear User:In_valid First_Name Ex:Dhorani"
+                return false
+            }
+            else if (Last_Name == "" || Last_Name == null) {
+                window.alert("Dear user:Last_Name is required")
+                document.getElementById("def").innerHTML = "**Dear user:Last_Name is required***"
+                return false
+            }
+            else if (obj2 == "" || obj2 == null) {
+                window.alert("Dear user:Invald Last_Name")
+                document.getElementById("def").innerHTML = Last_Name + "***Dear user:Invald Last_Name Ex:Dhorani***"
+                return false
+            }
+            else if (Username == "" || Username == null) {
+                window.alert("Dear user:Username is required")
+                document.getElementById("ghi").innerHTML = "***Dear user:Username is required***"
+                return false
+            }
+            else if (obj3 == "" || obj3 == null) {
+                window.alert("Dear user:Invalid Username")
+                document.getElementById("ghi").innerHTML = Username + "***Dear user:Invalid Username Ex:Dhorani_12345***"
+                return false
+            }
+            else if (password == "" || password == null) {
+                window.alert("Dear user:password is required")
+                document.getElementById("jkl").innerHTML = "***Dear user:password is required***"
+                return false
+            }
+            else if (obj4 == "" || obj4 == null) {
+                window.alert("Dear user:Invalid password")
+                document.getElementById("jkl").innerHTML = password + "***Dear user:Invalid password Ex:123456***"
+                return false
+
+            }
+            else if (confirm_password == "" || confirm_password == null) {
+                window.alert("Dear user:password is required")
+                document.getElementById("mno").innerHTML = "***Dear user:Confirm_password is required***"
+                return false
+            }
+            else if (obj5 == "" || obj5 == null) {
+                window.alert("Dear user:Confirm_passwordInvalid ")
+                document.getElementById("mno").innerHTML = confirm_password + "***Dear user:Confirm_password Ex:123456***"
+                return false
+            }
+            else if (Mobile_Number == "" || Mobile_Number == null) {
+                window.alert("Dear user:Mobile_Number is required")
+                document.getElementById("123").innerHTML = "***Dear user:Mobile_Number is required***"
+                return false
+            }
+            else if (obj6 == "" || obj6 == null) {
+                window.alert("Dear user:Mobile_Number Invalid ")
+                document.getElementById("123").innerHTML = Mobile_Number + "***Dear user:Mobile_Number Ex:+91-7856942319***"
+                return false
+            }
+            else if (Email == "" || Email == null) {
+                window.alert("Dear user:email is required ")
+                document.getElementById("456").innerHTML = "***Dear user:Mobile_Number is required***"
+                return false
+            }
+            else if (obj7 == "" || obj7 == null) {
+                window.alert("Dear user:Mobile_Number Invalid ")
+                document.getElementById("456").innerHTML = Email + "***Dear user:Mobile_Number Ex:+91-7856942319***"
+                return false
+            }
+            else if (Gender[0].checked == false && Gender[1].checked == false) {
+                window.alert("Dear user: Verify whether your male and female ")
+                document.getElementById("789").innerHTML = "***Dear user: Verify whether your male and female***"
+                return false
+            }
+            else if (Language[0].checked == false && Language[1].checked == false && Language[2].checked == false) {
+                window.alert("Dear user:select atleast one and more the one")
+                document.getElementsById("10").innerHTML = "***Dear user:select atleast one and more the one***"
+                return false
+            }
+
+
+            else if (select_1.selectedIndex == "") {
+                window.alert("Dear user:city is required")
+                document.getElementById("258").innerHTML = "***Dear user:city is required***"
+                return false
+            }
+            else if (select_2.selectedIndex == 0) {
+                window.alert("Dear user:state is required")
+                document.getElementById("258").innerHTML = "***Dear user:state is required***"
+                return false
+            }
+            else if (select_3.selectedIndex == 0) {
+                window.alert("Dear user:country is required")
+                document.getElementById("258").innerHTML = "***Dear user:country is required***"
+                return false
+            }
+
+
+
+
+
+
+        }
+
+    </script>
+
+</body>
+
+</html>
